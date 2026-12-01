@@ -2,8 +2,8 @@
 	let {data} = $props();
 	let {response} = data;
 
-	import Listing from "$lib/components/Listing.svelte";
-	import Hero from "$lib/components/Hero.svelte";
+	import Listing from "#lib/components/Listing.svelte";
+	import Hero from "#lib/components/Hero.svelte";
 </script>
 
 <svelte:head>

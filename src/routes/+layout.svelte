@@ -1,7 +1,7 @@
 <script>
-	import Nav from '$lib/components/Nav.svelte';
-	import Hero from "$lib/components/Hero.svelte";
-	import Spinner from "$lib/components/Spinner.svelte";
+	import Nav from '#lib/components/Nav.svelte';
+	import Hero from "#lib/components/Hero.svelte";
+	import Spinner from "#lib/components/Spinner.svelte";
 
 	let { data, children } = $props();
 	import { navigating } from '$app/state'

@@ -1,7 +1,7 @@
 <script>
 	import FaUserCircle from 'svelte-icons/fa/FaUserCircle.svelte'
 	import FaBook from 'svelte-icons/fa/FaBook.svelte'
-	import Hero from "$lib/components/Hero.svelte";
+	import Hero from "#lib/components/Hero.svelte";
 
 	let { data } = $props();
 </script>

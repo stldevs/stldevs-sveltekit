@@ -1,8 +1,10 @@
 import { sveltekit } from '@sveltejs/kit/vite';
+import adapter from '@sveltejs/adapter-node';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-	plugins: [sveltekit()],
+	plugins: [sveltekit({ adapter: adapter(), preprocess: vitePreprocess() })],
 	server: {
 		proxy: {
 			'/stldevs-api': 'https://stldevs.com'

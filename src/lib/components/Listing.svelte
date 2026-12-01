@@ -8,7 +8,7 @@
 </style>
 
 <script>
-    import Dev from "$lib/components/Dev.svelte";
+    import Dev from "#lib/components/Dev.svelte";
 
     const {response, route} = $props();
 </script>

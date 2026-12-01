@@ -73,7 +73,7 @@
   import FaCheckSquare from 'svelte-icons/fa/FaRegCheckSquare.svelte'
   import FaSquare from 'svelte-icons/fa/FaRegSquare.svelte'
 
-  import Repos from "$lib/components/Repos.svelte";
+  import Repos from "#lib/components/Repos.svelte";
 
   let {response, slug, isOrg, me} = $props();
   let user = $derived(response.user || response.User);
