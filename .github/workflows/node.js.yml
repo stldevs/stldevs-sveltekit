@@ -29,9 +29,14 @@ jobs:
           trap 'kill "$server"' EXIT
           url="http://$HOST:$PORT"
           curl -fsS --retry 10 --retry-connrefused "$url/favicon.ico" -o "$RUNNER_TEMP/favicon-smoke.ico"
-          curl -fsS "$url/" | grep -F 'Hello world!'
-          curl -fsS "$url/search" | grep -F 'Search for users or repositories'
-          curl -fsS "$url/developers?sort=forks" | grep -F 'Most Forked Devs in St. Louis'
+          page="$RUNNER_TEMP/smoke.html"
+          curl -fsS "$url/" -o "$page"
+          grep -Fq 'Hello world!' "$page"
+          curl -fsS "$url/search" -o "$page"
+          grep -Fq 'Search for users or repositories' "$page"
+          curl -fsS "$url/developers?sort=forks" -o "$page"
+          grep -Fq 'Most Forked Devs in St. Louis' "$page"
+          grep -Fq 'href="/developers/' "$page"
 
       # TODO upload build dir instead of rebuilding on server
       - name: Deploy
