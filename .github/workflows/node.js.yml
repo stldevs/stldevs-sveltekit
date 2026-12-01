@@ -17,17 +17,18 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
       - run: npm ci
       - run: npm run build
       - name: Smoke test the production server
         run: |
-          export HOST=127.0.0.1 PORT=4173
-          node build &
+          cd build
+          export HOST=127.0.0.1 PORT=3000 ORIGIN=https://stldevs.com
+          node index.js &
           server=$!
           trap 'kill "$server"' EXIT
           url="http://$HOST:$PORT"
-          curl -fsS --retry 10 --retry-connrefused "$url/favicon.ico" -o favicon-smoke.ico
+          curl -fsS --retry 10 --retry-connrefused "$url/favicon.ico" -o "$RUNNER_TEMP/favicon-smoke.ico"
           curl -fsS "$url/" | grep -F 'Hello world!'
           curl -fsS "$url/search" | grep -F 'Search for users or repositories'
           curl -fsS "$url/developers?sort=forks" | grep -F 'Most Forked Devs in St. Louis'
@@ -42,9 +43,11 @@ jobs:
           key: ${{ secrets.KEY }}
           port: 22
           script: |
+            set -e
             cd /opt/stldevs-sveltekit
             git pull
-            nvm install 24
+            . "$HOME/.nvm/nvm.sh"
+            nvm use
             npm ci
             rm -rf build
             npm run build
