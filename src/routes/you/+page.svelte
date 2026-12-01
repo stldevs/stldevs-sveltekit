@@ -1,5 +1,5 @@
 <script>
-	import Hero from "$lib/components/Hero.svelte";
+	import Hero from "#lib/components/Hero.svelte";
 	import { invalidateAll } from "$app/navigation";
 	let { data } = $props();
 	let { me } = $derived(data);

@@ -5,9 +5,9 @@
 	let repos = $derived(data.repos);
 	let q = $state(data.q);
 
-	import Hero from "$lib/components/Hero.svelte";
+	import Hero from "#lib/components/Hero.svelte";
 	import {goto} from '$app/navigation';
-	import Listing from "$lib/components/Listing.svelte";
+	import Listing from "#lib/components/Listing.svelte";
 	import FaStar from 'svelte-icons/fa/FaStar.svelte';
 	import FaCodeBranch from 'svelte-icons/fa/FaCodeBranch.svelte';
 

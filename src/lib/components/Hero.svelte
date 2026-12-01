@@ -18,7 +18,7 @@
 <script>
   let { lastrun = '', title = 'St. Louis Developers' } = $props();
 
-  import LastRun from "$lib/components/LastRun.svelte";
+  import LastRun from "#lib/components/LastRun.svelte";
 </script>
 
 <header>

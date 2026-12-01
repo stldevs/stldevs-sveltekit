@@ -1,8 +1,8 @@
 <script>
 	let {data} = $props();
 
-	import Listing from "$lib/components/Listing.svelte";
-	import Hero from "$lib/components/Hero.svelte";
+	import Listing from "#lib/components/Listing.svelte";
+	import Hero from "#lib/components/Hero.svelte";
 	import {goto} from '$app/navigation';
 
 	async function handleSortChange(event) {
